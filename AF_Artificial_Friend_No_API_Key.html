@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#bceaff">
+<title>A.F | Artificial Friend</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23b9ffff'/%3E%3Cstop offset='1' stop-color='%23009ce8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-size='36' text-anchor='middle' fill='white' font-family='Arial'%3EAF%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} :root{--ink:#173d61;--muted:#66839b;--blue:#36b9f4;--blue2:#8ddfff;--green:#9debd5;--orange:#ffc49c;--glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.78);--shadow:0 12px 35px rgba(57,119,153,.14);--radius:28px}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 5% 8%,rgba(70,190,255,.38),transparent 40%),radial-gradient(ellipse at 95% 85%,rgba(255,165,116,.43),transparent 43%),linear-gradient(110deg,#bceaff 0%,#d8f6e9 49%,#ffe0c9 100%);background-attachment:fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;z-index:-1;left:-5%;right:-5%;bottom:-4%;height:25%;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.36));border-top:1px solid rgba(255,255,255,.42);transform:perspective(500px) rotateX(7deg);box-shadow:0 -15px 50px rgba(255,255,255,.12)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(37,161,231,.35);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.65);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.topbar{height:82px;margin:16px 2.5% 10px;border-radius:28px;display:flex;align-items:center;padding:10px 20px;gap:15px}
+.brandmark,.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:800;font-size:23px;background:radial-gradient(circle at 30% 25%,#e9ffff,#38c6ff 43%,#0877cf 100%);border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 15px #65caff80,inset 0 0 12px #fff8;flex:none}
+.brand{font-size:25px;font-weight:700;letter-spacing:.2px}.brand small{font-weight:400;color:#47718e}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}.iconbtn{width:46px;height:46px;border:1px solid #ffffffad;background:#ffffff55;border-radius:50%;display:grid;place-items:center;font-size:21px;transition:.2s}.iconbtn:hover,.softbtn:hover,.navbtn:hover{transform:translateY(-2px);background:#ffffffa8}.userpic{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid white;box-shadow:0 3px 12px #5aaed477}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:14px;margin:0 2.5% 45px;min-height:calc(100vh - 125px);transition:.25s}
+.sidebar,.main{border-radius:var(--radius);min-width:0}.sidebar{padding:18px 15px;display:flex;flex-direction:column;gap:14px;min-height:690px}
+.sidebar.collapsed{display:none}.layout.sidebar-hidden{grid-template-columns:minmax(0,1fr)}
+.side-head{display:flex;align-items:center;gap:10px;padding:4px 5px 12px;border-bottom:1px solid #ffffffa6}.side-head strong{font-size:18px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.navbtn,.softbtn{border:1px solid #ffffffb8;background:#ffffff54;border-radius:22px;padding:13px 12px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;transition:.2s;box-shadow:0 4px 12px #8bb9cf18}.navbtn.active{background:linear-gradient(120deg,#5fc8ff,#a5e5ff);color:#fff;box-shadow:0 6px 18px #3da9e766}.sectionlabel{font-size:13px;letter-spacing:1.3px;color:#52748d;font-weight:700;margin:5px 5px 0}.chatlist{display:flex;flex-direction:column;gap:7px;overflow:auto;max-height:390px}.chatitem{border:1px solid transparent;background:#ffffff42;border-radius:16px;padding:11px 10px;display:flex;align-items:center;gap:8px;text-align:left}.chatitem.active{background:#ffffffa0;border-color:white}.chatname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:14px}.tiny{border:0;background:transparent;padding:4px;font-size:17px;color:#5d7d95}.emptychats{text-align:center;padding:25px 10px;color:#557690;background:#ffffff48;border:1px solid #ffffff90;border-radius:22px;line-height:1.6}.side-bottom{margin-top:auto;display:grid;gap:9px}.uploadchat{background:linear-gradient(110deg,#b8eaff,#d8f2f8);padding:14px;border-radius:19px;border:1px solid white;font-weight:700}.version{text-align:center;color:#7190a5;font-size:12px}
+.main{display:flex;flex-direction:column;min-height:690px;overflow:hidden}.mainhead{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid #ffffff9c;min-height:86px}.mainhead .brandmark{width:52px;height:52px}.mainhead h2{margin:0 0 5px;font-size:21px}.sub{color:#5d7e98;font-size:14px}.online{margin-left:auto;padding:10px 15px;border-radius:22px;background:#ffffff70;border:1px solid white;font-size:14px;font-weight:700;white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;background:#27c875;border-radius:50%;margin-right:7px}
+.view{display:none;flex:1;min-height:0}.view.active{display:flex;flex-direction:column}.messages{flex:1;overflow:auto;padding:22px 22px 12px;display:flex;flex-direction:column;gap:18px;min-height:350px}.message{display:flex;gap:10px;max-width:min(86%,850px);align-items:flex-start}.message.user{align-self:flex-end;flex-direction:row-reverse}.bubble{padding:16px 18px;border:1px solid #ffffffd1;border-radius:25px;background:linear-gradient(135deg,#d9f4ffb8,#ffffff8a);box-shadow:0 7px 20px #5598b31c;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.user .bubble{background:linear-gradient(130deg,#ffe2c8e8,#ffbd91c9);color:#70401f}.msgavatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 20%,#fff,#55ceff 55%,#1687cc);color:white;border:2px solid white;font-weight:bold;box-shadow:0 3px 10px #54bde966}.user .msgavatar{background:linear-gradient(135deg,#fff,#b9dfff);color:#23608d}.msgmeta{font-size:11px;color:#7592a6;margin-top:8px;display:flex;align-items:center;gap:10px}.copybtn{border:1px solid #ffffffc9;background:#ffffffa0;border-radius:15px;padding:5px 10px;font-size:12px}.message img.generated{display:block;max-width:min(100%,520px);border-radius:17px;margin-top:10px;border:3px solid white;box-shadow:0 6px 18px #245a7740}.typing{color:#66849b;font-size:14px;padding:4px 10px}
+.composer{display:flex;align-items:flex-end;gap:9px;padding:12px 16px 17px;border-top:1px solid #ffffff9c}.plus{width:48px;height:48px;border-radius:50%;border:1px solid white;background:linear-gradient(135deg,#aee9ff,#4cbfff);color:white;font-size:30px;box-shadow:0 4px 14px #4ba9e555;flex:none}.composebox{display:flex;align-items:flex-end;gap:8px;flex:1;padding:7px 10px;border:1px solid white;border-radius:28px;background:#ffffff75;min-width:0}.composebox textarea{border:0;outline:0;resize:none;background:transparent;color:var(--ink);width:100%;min-height:38px;max-height:210px;padding:9px 5px;font-size:15px;line-height:1.4}.composebox textarea::placeholder{color:#829daf}.send{width:47px;height:47px;border:2px solid white;border-radius:50%;background:linear-gradient(135deg,#ff9d55,#37c9a2);color:white;font-size:22px;box-shadow:0 4px 13px #e6a16c55;flex:none}.attachmenu{position:absolute;bottom:76px;left:15px;background:#fffffff0;border:1px solid white;border-radius:17px;padding:8px;box-shadow:var(--shadow);display:none;z-index:5;min-width:180px}.attachmenu.show{display:grid}.attachmenu button{border:0;background:transparent;text-align:left;padding:11px;border-radius:10px}.attachmenu button:hover{background:#e8f7ff}.composerwrap{position:relative}.filehint{font-size:11px;color:#7691a3;padding:0 18px 5px}
+.page{padding:24px;overflow:auto;flex:1}.page h2{margin:0 0 7px;font-size:24px}.page p{color:#5f7e96;line-height:1.5}.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:22px}.toolcard{padding:23px;border:1px solid white;background:#ffffff62;border-radius:24px;text-align:left;min-height:150px;box-shadow:var(--shadow)}.toolcard .emoji{font-size:31px}.toolcard h3{margin:12px 0 7px}.notice{padding:12px 15px;border-radius:16px;background:#fff7e8a8;border:1px solid #fff1d2;color:#8a6743;font-size:13px;line-height:1.5}.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:700;font-size:14px}.field input,.field textarea,.field select{width:100%;border:1px solid #ffffffd1;background:#ffffff85;border-radius:15px;padding:13px;color:var(--ink);min-height:45px}.field textarea{min-height:95px;resize:vertical}.primary{border:1px solid white;border-radius:18px;padding:12px 18px;background:linear-gradient(110deg,#54c4ff,#a1e4ff);color:#fff;font-weight:700;box-shadow:0 5px 15px #4daee455}.secondary{border:1px solid white;border-radius:16px;padding:11px 15px;background:#ffffff8a;font-weight:600}.danger{color:#d93649;border:1px solid #ffc5c8;background:#fff0f0b8;border-radius:16px;padding:12px 15px;font-weight:700}.settingsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profilehero{text-align:center;padding:12px}.profilehero img,.profilehero .bigavatar{width:105px;height:105px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:var(--shadow)}.bigavatar{display:inline-grid;place-items:center;background:linear-gradient(135deg,#a9edff,#35aef0);color:white;font-size:34px;font-weight:bold}
+.modalback{position:fixed;inset:0;background:#234b6570;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{width:min(590px,100%);max-height:90vh;overflow:auto;padding:27px;border-radius:30px;background:linear-gradient(145deg,#effbfff2,#fff1e8f2);border:1px solid white;box-shadow:0 25px 80px #234d6750}.modal h1,.modal h2{margin:0 0 10px}.modal .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}.modal .actions button{min-width:105px}.welcome{text-align:center}.welcome .brandmark{width:94px;height:94px;font-size:35px;margin:0 auto 18px}.guide{background:#ffffff88;border:1px solid white;border-radius:20px;padding:16px;text-align:left;line-height:1.65;color:#42637e;margin:17px 0}.guide strong{color:#214b70}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#194968;color:white;padding:12px 18px;border-radius:20px;box-shadow:var(--shadow);z-index:50;display:none;max-width:90%;text-align:center}.toast.show{display:block}.imagepreview{max-width:100%;border-radius:20px;border:3px solid white;box-shadow:var(--shadow);margin-top:14px}.profilebtn{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid white;background:#ffffff70;border-radius:28px}
+@media(max-width:900px){.layout{grid-template-columns:235px minmax(0,1fr);margin:0 12px 30px}.topbar{margin:10px 12px}.sidebar{padding:13px 10px}.mainhead{padding:13px}.messages{padding:15px 12px}.message{max-width:95%}}
+@media(max-width:680px){.topbar{height:70px;padding:8px 12px}.brand{font-size:17px}.brandmark{width:47px;height:47px}.layout{display:block;margin:0 9px 25px;min-height:calc(100vh - 95px)}.sidebar{display:none;min-height:auto;margin-bottom:10px}.sidebar.mobileopen{display:flex}.main{min-height:calc(100vh - 100px)}.mainhead h2{font-size:18px}.online{font-size:12px;padding:8px}.messages{min-height:350px}.toolgrid,.settingsgrid{grid-template-columns:1fr}.page{padding:18px}.message{max-width:100%}.bubble{font-size:14px;padding:13px}.composer{padding:9px}.filehint{display:none}}
+</style>
+</head>
+<body>
+  <script src="https://js.puter.com/v2/"></script>
+<header class="topbar glass">
+ <div class="brandmark">AF</div><div class="brand">A.F <small>| Artificial Friend</small></div>
+ <div class="top-actions">
+  <button class="iconbtn" id="toggleSide" title="Toggle sidebar">☰</button>
+  <button class="iconbtn" id="themeBtn" title="Appearance">☼</button>
+  <button class="profilebtn" id="profileOpen" title="Open profile"><img id="topAvatar" class="userpic" alt="Profile" src=""><span class="hidden" id="profileInitial">👤</span></button>
+ </div>
+</header>
+<div class="layout" id="layout">
+ <aside class="sidebar glass" id="sidebar">
+  <div class="side-head"><div class="brandmark" style="width:39px;height:39px;font-size:17px">AF</div><strong>Workspace</strong></div>
+  <div class="tabs"><button class="navbtn active" data-tab="chats">☏ Chats</button><button class="navbtn" data-tab="tools">▣ Tools</button></div>
+  <div class="sectionlabel" id="sideLabel">YOUR CHATS</div>
+  <div class="chatlist" id="chatList"></div>
+  <div class="side-bottom">
+   <button class="uploadchat" id="importChat">⇧ &nbsp; Upload Chat</button>
+   <button class="softbtn" id="newChat">＋ &nbsp; New Chat</button>
+   <div class="version">A.F • Version 1.0</div>
+  </div>
+ </aside>
+ <main class="main glass">
+  <div class="mainhead">
+   <div class="brandmark">AF</div><div><h2 id="viewTitle">Chat with AF</h2><div class="sub" id="viewSubtitle">Your personal AI assistant</div></div>
+   <div class="online"><span class="dot"></span>Ready</div>
+  </div>
+  <section class="view active" id="chatView">
+   <div class="messages" id="messages"></div>
+   <div class="composerwrap">
+    <div class="attachmenu" id="attachMenu">
+     <button id="chooseFile">▧ &nbsp; Upload file or image</button>
+     <button id="chooseImage">▣ &nbsp; Upload image</button>
+    </div>
+    <div class="composer">
+     <button class="plus" id="plusBtn" title="Attach">＋</button>
+     <div class="composebox"><textarea id="messageInput" rows="1" maxlength="12000" placeholder="Type your message... (up to 100 lines)"></textarea></div>
+     <button class="send" id="sendBtn" title="Send">➤</button>
+    </div>
+    <div class="filehint" id="fileHint">Attachments: up to 50 MB • Text messages: up to 100 lines</div>
+   </div>
+   <input type="file" id="fileInput" class="hidden" accept="image/*,.pdf,.txt,.md,.csv,.json,.html,.xml,.docx">
+ </section>
+ <section class="view" id="toolsView">
+  <div class="page"><h2>AF Tools</h2><p>Choose what you would like to do.</p>
+   <div class="toolgrid">
+    <button class="toolcard" id="openChatTool"><div class="emoji">💬</div><h3>Chat with AF</h3><p>Ask questions, brainstorm, learn, write and explore ideas.</p></button>
+    <button class="toolcard" id="openImageTool"><div class="emoji">🎨</div><h3>Artificial Picture</h3><p>Create original images from your imagination.</p></button>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="imageView">
+  <div class="page"><h2>Artificial Picture</h2><p>Turn your imagination into an image.</p>
+   <div class="notice">AF can offer up to 100 image generations per rolling 24-hour period. Actual availability and usage limits depend on the connected AI service.</div>
+   <div class="field"><label for="imagePrompt">Describe your image</label><textarea id="imagePrompt" placeholder="A dreamy view of Saturn above a glowing ocean, cinematic lighting..."></textarea></div>
+   <div class="settingsgrid">
+    <div class="field"><label for="imageSize">Image size</label><select id="imageSize"><option value="1024x1024">Square</option><option value="1536x1024">Landscape</option><option value="1024x1536">Portrait</option></select></div>
+    <div class="field"><label for="imageQuality">Quality</label><select id="imageQuality"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+   </div>
+   <button class="primary" id="generateBtn">✦ Generate image</button><div id="imageStatus" class="sub" style="margin-top:12px"></div><div id="imageResult"></div>
+  </div>
+ </section>
+ <section class="view" id="profileView">
+  <div class="page"><div class="profilehero"><div id="profileBig" class="bigavatar">AF</div><h2 id="profileName">Your Profile</h2><p>Personal space and preferences</p><button class="secondary" id="changeAvatar">Change profile picture</button><input id="avatarInput" type="file" accept="image/*" class="hidden"></div>
+   <div class="toolgrid">
+    <button class="toolcard" id="settingsOpen"><div class="emoji">⚙️</div><h3>AI Settings</h3><p>Model and assistant preferences.</p></button>
+    <button class="toolcard" id="appearanceOpen"><div class="emoji">🎨</div><h3>Appearance</h3><p>Customize colors, background and interface.</p></button>
+   </div>
+   <div style="margin-top:16px"><button class="danger" id="resetStart">⇥ &nbsp; Reset Account</button></div>
+  </div>
+ </section>
+ <section class="view" id="settingsView">
+  <div class="page"><h2>AI Settings</h2><p>Configure how AF connects and responds.</p>
+<div class="field"><label for="modelName">Chat model</label><input id="modelName" value="gpt-6-luna" placeholder="gpt-6-luna"></div>
+   <div class="field"><label for="systemExtra">Additional assistant instructions</label><textarea id="systemExtra" placeholder="Be clear, warm, practical and thoughtful..."></textarea></div>
+   <div class="field"><label><input type="checkbox" id="saveHistory" checked style="width:auto;min-height:0"> Save chat history on this device</label></div>
+   <button class="primary" id="saveSettings">Save settings</button>
+  </div>
+ </section>
+ <section class="view" id="appearanceView">
+  <div class="page"><h2>Appearance</h2><p>Make AF feel like your own space.</p>
+   <div class="field"><label for="accentColor">Accent color</label><select id="accentColor"><option value="sky">Sky blue (default)</option><option value="ocean">Ocean blue</option><option value="mint">Soft mint</option><option value="sunset">Soft sunset</option></select></div>
+   <div class="field"><label for="backgroundUpload">Choose a background image from your gallery</label><input id="backgroundUpload" type="file" accept="image/*"></div>
+   <button class="secondary" id="clearBackground">Restore original background</button>
+  </div>
+ </section>
+</main>
+</div>
+<div class="modalback" id="welcomeModal"><div class="modal welcome"><div class="brandmark">AF</div><h1>Hello! I'm Artificial Friend</h1><p>You can read my quick guide before we start.</p><div class="guide"><strong>How to use AF</strong><br>Keep this HTML file in a stable location on your device. Your profile, preferences and chats are saved in this browser. You can export a chat and import it on another device. AF connects to its AI services through the JavaScript connection already included in this page. Your profile and chats are saved in this browser.</div><div class="actions"><button class="primary" id="readGuide">I understand — Continue</button></div></div></div>
+<div class="modalback" id="onboardModal"><div class="modal"><h2>Let's get to know you</h2><p>AF can use these details to make replies more relevant. You can change them later.</p>
+ <div class="field"><label for="userName">What's your name?</label><input id="userName" placeholder="Your name"></div>
+ <div class="field"><label for="aboutUser">Tell me about yourself</label><textarea id="aboutUser" placeholder="Your interests, goals, or anything you'd like AF to know..."></textarea></div>
+ <div class="field"><label for="workUser">What do you work on most?</label><textarea id="workUser" placeholder="School, creative projects, hobbies, work..."></textarea></div>
+ <div class="field"><label for="replyStyle">What kind of replies do you enjoy?</label><textarea id="replyStyle" placeholder="Friendly, detailed, concise, creative, step-by-step..."></textarea></div>
+ <div class="actions"><button class="primary" id="saveOnboard">Save and continue</button></div>
+</div></div></div>
+<div class="modalback" id="confirmOne"><div class="modal"><h2>Reset your account?</h2><p>Are you sure you want to reset all your account information?</p><div class="actions"><button class="secondary" data-close="confirmOne">Cancel</button><button class="primary" id="resetNext">Yes, continue</button></div></div></div>
+<div class="modalback" id="confirmTwo"><div class="modal"><h2>Final confirmation</h2><p>Resetting your account will erase your profile information, appearance settings and all saved chats from this browser. This cannot be undone. Are you sure?</p><div class="actions"><button class="danger" id="resetNo">No</button><button class="primary" id="resetYes" style="background:linear-gradient(110deg,#35bb79,#79dba5)">Yes, reset</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='af_friend_v1';
+const defaults={model:'gpt-6-luna',extra:'',saveHistory:true,profile:{name:'',about:'',work:'',style:''},avatar:'',background:'',accent:'sky',chats:[],active:null,images:[]};
+let state=loadState(),pendingFiles=[],busy=false;
+function loadState(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){return structuredClone(defaults)}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Browser storage is full. Export chats and remove large items.');}}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function showModal(id){$(id).classList.add('show')}function hideModal(id){$(id).classList.remove('show')}
+function activeChat(){return state.chats.find(c=>c.id===state.active)}
+function newChat(){let c={id:crypto.randomUUID(),title:'New chat',messages:[],created:Date.now()};state.chats.unshift(c);state.active=c.id;persist();renderChats();renderMessages();switchView('chat');}
+function switchView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));let v=$(name+'View');if(v)v.classList.add('active');$('viewTitle').textContent=({chat:'Chat with AF',tools:'AF Tools',image:'Artificial Picture',profile:'Your Profile',settings:'AI Settings',appearance:'Appearance'})[name]||'AF';$('viewSubtitle').textContent=({chat:'Your personal AI assistant',tools:'Choose your next step',image:'Create something wonderful',profile:'Personal space and preferences',settings:'Configure your AI assistant',appearance:'Make AF yours'})[name]||'';document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',name==='tools'?b.dataset.tab==='tools':name==='chat'?b.dataset.tab==='chats':false));}
+function renderChats(){let list=$('chatList');list.innerHTML='';if(!state.chats.length){list.innerHTML='<div class="emptychats">You don’t have a chat yet.<br>Start a new chat!</div>';return}state.chats.forEach(c=>{let row=document.createElement('div');row.className='chatitem'+(c.id===state.active?' active':'');let title=document.createElement('span');title.className='chatname';title.textContent='◌  '+c.title;title.onclick=()=>{state.active=c.id;persist();renderChats();renderMessages();switchView('chat')};let menu=document.createElement('button');menu.className='tiny';menu.textContent='⋯';menu.title='Chat options';menu.onclick=()=>chatMenu(c.id);row.append(title,menu);list.append(row)})}
+function chatMenu(id){let c=state.chats.find(x=>x.id===id);if(!c)return;let action=prompt('Type: rename, download, or delete');if(!action)return;action=action.toLowerCase();if(action==='rename'){let n=prompt('New chat name',c.title);if(n){c.title=n.slice(0,80);persist();renderChats()}}else if(action==='delete'){if(confirm('Delete this chat?')){state.chats=state.chats.filter(x=>x.id!==id);if(state.active===id)state.active=state.chats[0]?.id||null;persist();renderChats();renderMessages()}}else if(action==='download')downloadChat(c)}
+function downloadChat(c){let blob=new Blob([JSON.stringify({format:'AF-chat',version:1,chat:c},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(c.title||'AF-chat').replace(/[^\w-]+/g,'_')+'.json';a.click();URL.revokeObjectURL(a.href)}
+function renderMessages(){let box=$('messages');box.innerHTML='';let c=activeChat();if(!c){box.innerHTML='<div class="emptychats" style="margin:auto;max-width:380px">Welcome to AF!<br>Start a new chat to begin.</div>';return}if(!c.messages.length){addBubbleToDOM({role:'assistant',text:"Hello! I'm Artificial Friend. 😊\\n\\nI'm here to help you think, create, learn and explore. What would you like to do today?"},false);return}c.messages.forEach(m=>addBubbleToDOM(m,false));box.scrollTop=box.scrollHeight}
+function addBubbleToDOM(m,scroll=true){let box=$('messages'),wrap=document.createElement('div');wrap.className='message '+(m.role==='user'?'user':'assistant');let av=document.createElement('div');av.className='msgavatar';av.textContent=m.role==='user'?'●':'AF';let bubble=document.createElement('div');bubble.className='bubble';let text=document.createElement('div');text.textContent=m.text||'';bubble.append(text);if(m.image){let im=document.createElement('img');im.className='generated';im.src=m.image;im.alt='AI generated image';bubble.append(im)}let meta=document.createElement('div');meta.className='msgmeta';let time=document.createElement('span');time.textContent=new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});meta.append(time);if(m.role==='assistant'){let cp=document.createElement('button');cp.className='copybtn';cp.textContent='▢ Copy';cp.onclick=()=>{navigator.clipboard?.writeText(m.text||'').then(()=>toast('Copied to clipboard')).catch(()=>toast('Copy is unavailable in this browser'))};meta.append(cp)}bubble.append(meta);wrap.append(av,bubble);box.append(wrap);if(scroll)box.scrollTop=box.scrollHeight}
+function profilePrompt(){let p=state.profile||{};return `\\n\\nABOUT THE USER (use naturally when relevant; do not repeat this block):\\nName: ${p.name||'Not provided'}\\nAbout: ${p.about||'Not provided'}\\nCurrent interests/work: ${p.work||'Not provided'}\\nPreferred response style: ${p.style||'Friendly and useful'}\\nBe warm, respectful, clear, practical and age-appropriate. Do not pretend to be human.`}
+function systemPrompt(){return `You are AF (Artificial Friend), a helpful, friendly, capable AI assistant. Be conversational, thoughtful and useful. Give accurate answers, explain uncertainty, and adapt to the user's preferences. Use clear formatting. ${state.extra||''}${profilePrompt()}`}
+function extractOutput(data){if(data.output_text)return data.output_text;let out='';for(let item of data.output||[])if(item.type==='message')for(let c of item.content||[])if(c.type==='output_text')out+=c.text;return out||'I could not read a text response from the API.'}
+function fileToBase64(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+async function sendMessage(){
+ if(busy)return;
+ let input=$('messageInput'),text=input.value.trim();
+ if(!text&&!pendingFiles.length)return;
+ if(!window.puter?.ai?.chat){toast('AI connection is not available. Check your internet connection and refresh the page.');return}
+ if(text.split('\n').length>100){toast('Please keep messages within 100 lines.');return}
+ if(!activeChat())newChat();
+ let c=activeChat(),files=pendingFiles.slice();pendingFiles=[];
+ renderFileHint();input.value='';input.style.height='38px';
+ let userMsg={role:'user',text:text+(files.length?'\n[Attached: '+files.map(f=>f.name).join(', ')+']':''),time:Date.now()};
+ c.messages.push(userMsg);if(c.title==='New chat'&&text)c.title=text.slice(0,38);
+ persist();renderChats();renderMessages();busy=true;$('sendBtn').disabled=true;
+ let typing=document.createElement('div');typing.className='typing';typing.id='typing';typing.textContent='AF is thinking…';$('messages').append(typing);
+ try{
+   let attachmentText='';
+   for(let f of files){
+     if(f.type.startsWith('image/')) attachmentText+='\n\n[An image was attached: '+f.name+'. Image input may not be supported by the current text-chat connection.]';
+     else if(f.type==='application/pdf') attachmentText+='\n\n[PDF attached: '+f.name+'. Please note that this browser connection may not read PDF files directly.]';
+     else if(f.type.startsWith('text/')||/\.(txt|md|csv|json|html|xml)$/i.test(f.name)){
+       attachmentText+='\n\nAttached file '+f.name+':\n'+(await f.text()).slice(0,90000);
+     } else attachmentText+='\n\n[Attached file: '+f.name+']';
+   }
+   let history=c.messages.slice(-14,-1).map(m=>(m.role==='user'?'User: ':'AF: ')+m.text).join('\n\n');
+   let prompt=systemPrompt()+'\n\nConversation so far:\n'+history+'\n\nUser: '+(text||'Please review the attached file.')+attachmentText+'\n\nReply as AF to the latest user message.';
+   let response=await puter.ai.chat(prompt,{model:state.model||'gpt-6-luna'});
+   let answer=typeof response==='string'?response:(response?.message?.content||response?.text||response?.content||JSON.stringify(response));
+   c.messages.push({role:'assistant',text:String(answer),time:Date.now()});persist();
+ }catch(e){
+   c.messages.push({role:'assistant',text:'I could not complete that request.\n\n'+(e?.message||String(e))+'\n\nCheck your internet connection and the selected model, then try again.',time:Date.now()});persist();
+ }finally{busy=false;$('sendBtn').disabled=false;$('typing')?.remove();renderMessages();renderChats()}
+}
+function renderFileHint(){ $('fileHint').textContent=pendingFiles.length?'Attached: '+pendingFiles.map(f=>f.name).join(', ')+' • Click + to change':'Attachments: up to 50 MB • Text messages: up to 100 lines'}
+function chooseFiles(accept){let i=$('fileInput');i.accept=accept;i.click()}
+$('fileInput').onchange=e=>{let fs=[...e.target.files];for(let f of fs){if(f.size>50*1024*1024){toast(f.name+' is larger than 50 MB.');continue}pendingFiles.push(f)}renderFileHint();$('attachMenu').classList.remove('show');e.target.value=''};
+async function generateImage(){
+ if(busy)return;
+ let prompt=$('imagePrompt').value.trim();
+ if(!prompt){toast('Write an image description first.');return}
+ if(!window.puter?.ai?.txt2img){$('imageStatus').textContent='AI image connection is not available. Check your internet connection and refresh the page.';return}
+ let now=Date.now();state.images=(state.images||[]).filter(t=>now-t<86400000);
+ if(state.images.length>=100){toast('You reached AF’s local 24-hour image limit.');return}
+ busy=true;$('generateBtn').disabled=true;$('imageStatus').textContent='Creating your image…';$('imageResult').innerHTML='';
+ try{
+   let img=await puter.ai.txt2img(prompt,{model:'gpt-image-2.6-flare'});
+   if(!img)throw new Error('The image service did not return an image.');
+   img.className='imagepreview';img.alt='Generated by AF';$('imageResult').append(img);
+   state.images.push(now);persist();$('imageStatus').textContent='Your image is ready!';
+ }catch(e){$('imageStatus').textContent='Could not generate image: '+(e?.message||String(e))}
+ finally{busy=false;$('generateBtn').disabled=false}
+}
+function saveSettings(){state.model=$('modelName').value.trim()||'gpt-6-luna';state.extra=$('systemExtra').value;state.saveHistory=$('saveHistory').checked;persist();toast('Settings saved.');switchView('profile')}
+function fillSettings(){$('modelName').value=state.model||'gpt-6-luna';$('systemExtra').value=state.extra||'';$('saveHistory').checked=state.saveHistory!==false}
+function fillProfile(){let p=state.profile||{};$('profileName').textContent=p.name||'Your Profile';$('userName').value=p.name||'';$('aboutUser').value=p.about||'';$('workUser').value=p.work||'';$('replyStyle').value=p.style||'';let avatar=state.avatar;if(avatar){$('topAvatar').src=avatar;$('topAvatar').classList.remove('hidden');$('profileInitial').classList.add('hidden');$('profileBig').outerHTML='<img id="profileBig" src="'+avatar+'" alt="Profile picture">'}else{$('topAvatar').classList.add('hidden');$('profileInitial').classList.remove('hidden');$('profileBig').outerHTML='<div id="profileBig" class="bigavatar">'+(p.name?escapeHTML(p.name[0].toUpperCase()):'AF')+'</div>'}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('toggleSide').onclick=()=>{if(innerWidth<=680)$('sidebar').classList.toggle('mobileopen');else{$('sidebar').classList.toggle('collapsed');$('layout').classList.toggle('sidebar-hidden')}};
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='tools')switchView('tools');else switchView('chat')});
+$('newChat').onclick=newChat;$('openChatTool').onclick=()=>{if(!activeChat())newChat();else switchView('chat')};$('openImageTool').onclick=()=>switchView('image');
+$('plusBtn').onclick=()=> $('attachMenu').classList.toggle('show');$('chooseFile').onclick=()=>chooseFiles('.pdf,.txt,.md,.csv,.json,.html,.xml,.docx,image/*');$('chooseImage').onclick=()=>chooseFiles('image/*');
+$('sendBtn').onclick=sendMessage;$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});$('messageInput').addEventListener('input',e=>{e.target.style.height='38px';e.target.style.height=Math.min(e.target.scrollHeight,210)+'px'});
+$('generateBtn').onclick=generateImage;
+$('profileOpen').onclick=()=>{fillProfile();switchView('profile')};$('settingsOpen').onclick=()=>{fillSettings();switchView('settings')};$('appearanceOpen').onclick=()=>switchView('appearance');$('saveSettings').onclick=saveSettings;
+$('saveOnboard').onclick=()=>{state.profile={name:$('userName').value.trim(),about:$('aboutUser').value.trim(),work:$('workUser').value.trim(),style:$('replyStyle').value.trim()};persist();hideModal('onboardModal');fillProfile();switchView('chat');if(!activeChat())newChat()};
+$('readGuide').onclick=()=>{hideModal('welcomeModal');if(!localStorage.getItem('af_onboarded'))showModal('onboardModal');};
+
+$('profileBig')?.addEventListener('click',()=>{});$('changeAvatar').onclick=()=>$('avatarInput').click();$('avatarInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){toast('Profile image must be under 5 MB.');return}state.avatar=await fileToBase64(f);persist();fillProfile()};
+$('importChat').onclick=()=>chooseImport();function chooseImport(){let i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let f=i.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),c=d.chat||d;if(!c.messages||!Array.isArray(c.messages))throw Error('Invalid AF chat file');c.id=crypto.randomUUID();state.chats.unshift(c);state.active=c.id;persist();renderChats();renderMessages();switchView('chat');toast('Chat imported.')}catch(e){toast('Could not import this chat file.')}};i.click()}
+$('resetStart').onclick=()=>showModal('confirmOne');$('resetNext').onclick=()=>{hideModal('confirmOne');showModal('confirmTwo')};$('resetNo').onclick=()=>{hideModal('confirmTwo');hideModal('confirmOne')};$('resetYes').onclick=()=>{localStorage.removeItem(STORE);localStorage.removeItem('af_onboarded');state=structuredClone(defaults);hideModal('confirmTwo');renderChats();renderMessages();fillProfile();fillSettings();switchView('chat');showModal('welcomeModal')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hideModal(b.dataset.close));
+$('accentColor').onchange=e=>{let v=e.target.value;let colors={sky:['#36b9f4','#bceaff'],ocean:['#318ed8','#b9dafa'],mint:['#42bda6','#c5f3e5'],sunset:['#ed9a65','#ffe0c9']};document.documentElement.style.setProperty('--blue',colors[v][0]);document.documentElement.style.setProperty('--blue2',colors[v][1]);state.accent=v;persist()};
+$('backgroundUpload').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){toast('Background image must be under 5 MB.');return}state.background=await fileToBase64(f);persist();applyBackground()};
+function applyBackground(){if(state.background){document.body.style.backgroundImage=`linear-gradient(#bceaff44,#ffe0c944),url("${state.background}")`;document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed'}}
+$('clearBackground').onclick=()=>{state.background='';persist();document.body.style.backgroundImage='';document.body.style.background='radial-gradient(ellipse at 5% 8%,rgba(70,190,255,.38),transparent 40%),radial-gradient(ellipse at 95% 85%,rgba(255,165,116,.43),transparent 43%),linear-gradient(110deg,#bceaff 0%,#d8f6e9 49%,#ffe0c9 100%)'};
+$('themeBtn').onclick=()=>{document.body.style.filter=document.body.style.filter?'':'saturate(.82) brightness(.97)'};
+window.addEventListener('beforeunload',()=>{if(state.saveHistory===false){state.chats=[];persist()}});
+function init(){renderChats();fillProfile();fillSettings();if(state.accent)$('accentColor').value=state.accent;$('accentColor').dispatchEvent(new Event('change'));applyBackground();if(state.active&&!activeChat())state.active=null;if(!state.active&&state.chats.length)state.active=state.chats[0].id;renderChats();renderMessages();if(!localStorage.getItem('af_onboarded'))showModal('welcomeModal');else if(!state.profile?.name)showModal('onboardModal');;}
+$('readGuide').addEventListener('click',()=>localStorage.setItem('af_onboarded','1'));
+init();
+</script>
+</body>
+</html>
